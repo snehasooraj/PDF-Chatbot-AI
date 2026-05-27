@@ -1,0 +1,448 @@
+/* 
+  Novox Chatbot - Simple UI Stylesheet
+  Theme: Minimalist Clean Slate / Notion Aesthetic (Light Mode First)
+*/
+
+:root {
+  --bg-app: #f8fafc;
+  --bg-card: #ffffff;
+  --border-color: #e2e8f0;
+  --border-hover: #cbd5e1;
+  
+  --primary-color: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-bg-soft: #f0f0ff;
+  
+  --text-main: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  
+  --bubble-bot: #f1f5f9;
+  --bubble-user: #1e293b;
+  --bubble-user-text: #ffffff;
+  
+  --success-color: #059669;
+  --success-bg: #ecfdf5;
+  --success-border: #a7f3d0;
+  
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --border-radius: 8px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--bg-app);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+  line-height: 1.5;
+}
+
+.simple-container {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Header Styling */
+.simple-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1.25rem;
+}
+
+.header-main h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+
+.header-main p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.workspace-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.workspace-link:hover {
+  background: var(--primary-bg-soft);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+/* Cards */
+.simple-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+/* Upload Box */
+.upload-box {
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.upload-box:hover {
+  background: #fafafb;
+  border-color: var(--border-hover);
+}
+
+.upload-content-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 48px;
+}
+
+.icon-upload {
+  color: var(--text-muted);
+}
+
+.upload-msg {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* Spinner Loader */
+.simple-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Success upload state */
+.upload-content-state.success {
+  justify-content: space-between;
+  width: 100%;
+}
+
+.success-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--success-color);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.icon-check {
+  color: var(--success-color);
+}
+
+.change-file-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.change-file-btn:hover {
+  border-color: var(--border-hover);
+  background: #f8fafc;
+}
+
+/* Empty State / Guide */
+.simple-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.empty-icon {
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.simple-empty-state h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.25rem;
+}
+
+.simple-empty-state p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  max-width: 320px;
+  line-height: 1.4;
+}
+
+/* Active Chat Workspace Area */
+.simple-chat-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.simple-messages {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.simple-messages::-webkit-scrollbar {
+  width: 4px;
+}
+.simple-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+.simple-messages::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+/* Simple Message Bubbles */
+.simple-message {
+  display: flex;
+  flex-direction: column;
+  max-width: 80%;
+  gap: 0.25rem;
+}
+
+.simple-message.user {
+  align-self: flex-end;
+}
+
+.simple-message.bot {
+  align-self: flex-start;
+}
+
+.message-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.simple-message.user .message-label {
+  text-align: right;
+}
+
+.simple-bubble {
+  padding: 0.75rem 1rem;
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.simple-message.user .simple-bubble {
+  background: var(--bubble-user);
+  color: var(--bubble-user-text);
+  border-top-right-radius: 0;
+}
+
+.simple-message.bot .simple-bubble {
+  background: var(--bubble-bot);
+  color: var(--text-secondary);
+  border-top-left-radius: 0;
+}
+
+/* Markdown parsing spacing */
+.simple-bubble p {
+  margin-bottom: 0.5rem;
+}
+.simple-bubble p:last-child {
+  margin-bottom: 0;
+}
+.simple-bubble ul, .simple-bubble ol {
+  margin-left: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.simple-bubble li {
+  margin-bottom: 0.25rem;
+}
+.simple-bubble code {
+  font-family: monospace;
+  background: rgba(0,0,0,0.06);
+  padding: 0.1rem 0.25rem;
+  border-radius: 3px;
+  font-size: 0.85rem;
+}
+.simple-message.user .simple-bubble code {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}
+.simple-bubble pre {
+  background: rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 4px;
+  padding: 0.5rem;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+.simple-bubble pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* Controls Bar */
+.chat-controls {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.clear-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.clear-btn:hover {
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+/* Standard Input Block */
+.simple-input-bar {
+  display: flex;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  padding: 0.35rem;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.simple-input-bar:focus-within {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--primary-bg-soft);
+}
+
+.simple-input-bar input {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--text-main);
+}
+
+.simple-input-bar input::placeholder {
+  color: var(--text-muted);
+}
+
+.simple-send-btn {
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.simple-send-btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.simple-send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Bouncing Typing Animation */
+.simple-typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 8px;
+  padding: 0.25rem 0;
+}
+
+.simple-typing-indicator span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  animation: simpleBounce 1.4s infinite ease-in-out both;
+}
+
+.simple-typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.simple-typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes simpleBounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1.0); }
+}
+
+.hidden {
+  display: none !important;
+}
